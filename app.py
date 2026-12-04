@@ -888,8 +888,8 @@ elif page == "Model Comparison":
         ],
         "CNN": [
             "77.67%",
-            "Not separately reported",
-            "Not separately reported",
+            "83.00% (Macro Avg.)",
+            "75.00% (Macro Avg.)",
             "Not applicable",
             "Not applicable"
         ],
@@ -901,7 +901,6 @@ elif page == "Model Comparison":
             "51.50%"
         ]
     })
-
     st.dataframe(
         comparison_data,
         use_container_width=True,
