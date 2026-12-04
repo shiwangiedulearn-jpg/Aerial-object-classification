@@ -27,19 +27,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-BASE_DIR = Path(__file__).resolve().parent
-
-CNN_DATA_DIR = BASE_DIR / "data"
-YOLO_DATA_DIR = BASE_DIR / "yolo_dataset"
-
-CNN_MODEL_PATH = BASE_DIR / "aerial_cnn_best.pth"
-st.write("CNN data path:", CNN_DATA_DIR)
-st.write("CNN folder exists:", CNN_DATA_DIR.exists())
-
-if CNN_DATA_DIR.exists():
-    st.write("Folders:", [x.name for x in CNN_DATA_DIR.iterdir()])
-
-
 # ============================================================
 # PATH CONFIGURATION
 # ============================================================
@@ -197,6 +184,19 @@ def count_label_files(folder):
     return len(list(folder.rglob("*.txt")))
 
 
+def find_class_folder(split_path, class_name):
+    """Find a class folder without depending on letter case."""
+
+    if not split_path.exists():
+        return None
+
+    for folder in split_path.iterdir():
+        if folder.is_dir() and folder.name.lower() == class_name.lower():
+            return folder
+
+    return None
+
+
 def get_cnn_dataset_stats():
     """Get image counts for CNN dataset."""
 
@@ -205,8 +205,11 @@ def get_cnn_dataset_stats():
     for split in ["train", "valid", "test"]:
         split_path = CNN_DATA_DIR / split
 
-        bird_count = count_images(split_path / "bird")
-        drone_count = count_images(split_path / "drone")
+        bird_folder = find_class_folder(split_path, "bird")
+        drone_folder = find_class_folder(split_path, "drone")
+
+        bird_count = count_images(bird_folder) if bird_folder else 0
+        drone_count = count_images(drone_folder) if drone_folder else 0
 
         stats[split] = {
             "Bird": bird_count,
@@ -321,6 +324,33 @@ if page == "Dashboard":
     )
 
     st.divider()
+
+    with st.expander("CNN dataset diagnostics"):
+        st.write("Expected dataset path:", str(CNN_DATA_DIR))
+        st.write("Dataset folder exists:", CNN_DATA_DIR.exists())
+
+        if CNN_DATA_DIR.exists():
+            root_items = list(CNN_DATA_DIR.iterdir())
+            st.write(
+                "Items inside data/:",
+                [item.name for item in root_items]
+            )
+
+            for split in ["train", "valid", "test"]:
+                split_path = CNN_DATA_DIR / split
+                st.write(f"{split} folder exists:", split_path.exists())
+
+                if split_path.exists():
+                    st.write(
+                        f"{split} contents:",
+                        [item.name for item in split_path.iterdir()]
+                    )
+        else:
+            st.warning(
+                "The CNN data/ folder is not present in the deployed "
+                "repository. The CNN model can still predict using its "
+                "saved weights, but dataset image counts will remain zero."
+            )
 
     cnn_stats = get_cnn_dataset_stats()
     yolo_stats = get_yolo_dataset_stats()
