@@ -9,8 +9,7 @@ and detects and localizes individual birds and drones using a fine-tuned
 
 **Streamlit App:** [Open Aerial Vision AI](https://aerial-vision-ai.streamlit.app/)
 
-> Replace `<YOUR_STREAMLIT_APP_URL>` with your deployed Streamlit
-> Community Cloud URL.
+
 
 ## Project Overview
 
@@ -201,7 +200,7 @@ inference.
 ### 1. Clone the repository
 
 ``` bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone <https://github.com/shiwangiedulearn-jpg/Aerial-object-classification>
 cd Aerial-Vision-AI
 ```
 
