@@ -198,7 +198,16 @@ def find_class_folder(split_path, class_name):
 
 
 def get_cnn_dataset_stats():
-    """Get image counts for CNN dataset."""
+    """Return live CNN dataset counts when available, otherwise recorded counts."""
+
+    # Streamlit Cloud deployment does not include the original CNN image folders.
+    # Use the verified dataset counts from the training/evaluation workflow there.
+    if not CNN_DATA_DIR.exists():
+        return {
+            "train": {"Bird": 1414, "Drone": 1248, "Total": 2662},
+            "valid": {"Bird": 217, "Drone": 225, "Total": 442},
+            "test": {"Bird": 121, "Drone": 94, "Total": 215}
+        }
 
     stats = {}
 
