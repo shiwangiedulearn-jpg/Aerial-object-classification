@@ -197,27 +197,48 @@ def find_class_folder(split_path, class_name):
     return None
 
 
+
 def get_cnn_dataset_stats():
-    """Get image counts for CNN dataset."""
+    """Get CNN dataset statistics."""
 
-    stats = {}
+    # Use actual folder counts when the dataset is available
+    if CNN_DATA_DIR.exists():
 
-    for split in ["train", "valid", "test"]:
-        split_path = CNN_DATA_DIR / split
+        stats = {}
 
-        bird_folder = find_class_folder(split_path, "bird")
-        drone_folder = find_class_folder(split_path, "drone")
+        for split in ["train", "valid", "test"]:
+            split_path = CNN_DATA_DIR / split
 
-        bird_count = count_images(bird_folder) if bird_folder else 0
-        drone_count = count_images(drone_folder) if drone_folder else 0
+            bird_count = count_images(split_path / "bird")
+            drone_count = count_images(split_path / "drone")
 
-        stats[split] = {
-            "Bird": bird_count,
-            "Drone": drone_count,
-            "Total": bird_count + drone_count
+            stats[split] = {
+                "Bird": bird_count,
+                "Drone": drone_count,
+                "Total": bird_count + drone_count
+            }
+
+        return stats
+
+    # Recorded dataset statistics for cloud deployment
+    return {
+        "train": {
+            "Bird": 1414,
+            "Drone": 1248,
+            "Total": 2662
+        },
+        "valid": {
+            "Bird": 217,
+            "Drone": 225,
+            "Total": 442
+        },
+        "test": {
+            "Bird": 121,
+            "Drone": 94,
+            "Total": 215
         }
+    }
 
-    return stats
 
 
 def get_yolo_dataset_stats():
