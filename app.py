@@ -27,6 +27,11 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+st.write("CNN data path:", CNN_DATA_DIR)
+st.write("CNN folder exists:", CNN_DATA_DIR.exists())
+
+if CNN_DATA_DIR.exists():
+    st.write("Folders:", [x.name for x in CNN_DATA_DIR.iterdir()])
 
 
 # ============================================================
