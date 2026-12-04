@@ -1,11 +1,13 @@
-from torch.utils.data import Dataset
 from pathlib import Path
 from PIL import Image
 import numpy as np
+import torch
+from torch.utils.data import Dataset
+from torch.utils.data import DataLoader
 
 class AerialDataset(Dataset):
-    def __init__(self):
-        self.folder = Path("data/train")
+    def __init__(self,folder):
+        self.folder = Path(folder)
         self.path_fol= []
         contents = list(self.folder.iterdir())
         for content in contents:
@@ -27,16 +29,29 @@ class AerialDataset(Dataset):
         img= img.convert("RGB")
         num_img= np.array(img)
         trans_img=np.transpose(num_img, (2,0,1))
-        return (label,trans_img)
+        tensor_img= torch.tensor(trans_img)
+        tensor_img= tensor_img.float()
+        tensor_img= tensor_img/255
+        return (label,tensor_img)
     
-dataset= AerialDataset()
-print(len(dataset))
-print(dataset[0])
-label= dataset[0][0]
-trans_img= dataset[0][1]
-print(trans_img.shape)
-norm_img= trans_img/255
-print(norm_img.shape)
-print(norm_img.dtype)
-print(norm_img.min())
-print(norm_img.max())
+dataset= AerialDataset("data/train")
+train_loader = DataLoader(
+    dataset,
+    batch_size= 32,
+    shuffle= True
+)
+# print(len(dataset))
+# label, tensor_img= dataset[0]
+# print(tensor_img.shape)
+# print(tensor_img.type())
+# print(tensor_img.dtype)
+# print(tensor_img.min())
+# print(tensor_img.max())
+for batch in train_loader:
+    labels, images= batch
+    print(labels.shape)
+    print(images.shape)
+    print(images.dtype)
+    print(labels.dtype)
+    break
+
