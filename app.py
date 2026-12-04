@@ -27,6 +27,12 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+BASE_DIR = Path(__file__).resolve().parent
+
+CNN_DATA_DIR = BASE_DIR / "data"
+YOLO_DATA_DIR = BASE_DIR / "yolo_dataset"
+
+CNN_MODEL_PATH = BASE_DIR / "aerial_cnn_best.pth"
 st.write("CNN data path:", CNN_DATA_DIR)
 st.write("CNN folder exists:", CNN_DATA_DIR.exists())
 
