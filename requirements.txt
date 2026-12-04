@@ -1,0 +1,10 @@
+
+streamlit
+pandas
+plotly
+pillow
+numpy
+torch
+torchvision
+ultralytics
+opencv-python-headless
